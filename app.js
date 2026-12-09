@@ -10,7 +10,7 @@ import {
 } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
 import { firebaseConfig } from './firebase-config.js';
 
-const VERSION = '1.0';
+const VERSION = '1.1';
 const fbApp = initializeApp(firebaseConfig);
 const auth = initializeAuth(fbApp, { persistence: [indexedDBLocalPersistence, browserLocalPersistence] });
 auth.languageCode = 'ko';
@@ -524,7 +524,7 @@ function viewMonth() {
     $('#track').innerHTML = drawTrack(y, m, n, md);
     const tk = $('#track .tk'); if (!tk) return;
     if (sl !== null && !first) tk.scrollLeft = sl;
-    else { const cur = tk.querySelector('.tc.cur'); if (cur) tk.scrollLeft = Math.max(0, cur.offsetLeft - tk.clientWidth + 60); }
+    else { const cur = tk.querySelector('.tc.cur'); if (cur) { const off = cur.getBoundingClientRect().left - tk.getBoundingClientRect().left + tk.scrollLeft; tk.scrollLeft = Math.max(0, off - 96 - (tk.clientWidth - 96) / 2 + 14); } }
     first = false;
   };
   watch(path, (d) => { md = d; draw(); });

@@ -1,6 +1,6 @@
 // 우리 PDS 다이어리: 인터넷이 없어도 앱 화면이 열리도록 저장해 둔다
-const V = 'pds-v3';
-const CORE = ['./', './index.html', './style.css?v=3', './app.js?v=3', './firebase-config.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
+const V = 'pds-v4';
+const CORE = ['./', './index.html', './style.css?v=4', './app.js?v=4', './firebase-config.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(V).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
 });
